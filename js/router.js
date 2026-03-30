@@ -52,14 +52,13 @@ function navigateTo(pageName, params = {}) {
     navigate(pageName, params);
 }
 
-// Get current route
+// Get current route - FIXED: was referencing undefined 'pageName' variable
 function getCurrentRoute() {
-    const path = window.location.pathname;
-    const page = path.split('/').pop() || 'index.html';
+    const page = getPageName();
     
     // Find matching route
     for (const [route, url] of Object.entries(ROUTER_CONFIG.routes)) {
-        if (url.includes(pageName)) {
+        if (url.includes(page)) {
             return route;
         }
     }
