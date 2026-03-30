@@ -434,21 +434,6 @@ function requireAuth() {
     });
 }
 
-// Check if User is Guest (redirect if logged in)
-function requireGuest() {
-    return new Promise((resolve, reject) => {
-        const unsubscribe = auth.onAuthStateChanged((user) => {
-            unsubscribe();
-            if (!user) {
-                resolve();
-            } else {
-                window.location.href = 'chat.html';
-                reject(new Error('Already logged in'));
-            }
-        });
-    });
-}
-
 // Export functions globally
 window.auth = auth;
 window.db = db;
