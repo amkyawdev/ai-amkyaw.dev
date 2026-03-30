@@ -1,129 +1,234 @@
 <!DOCTYPE html>
-<html lang="my">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Amkyaw.Dev - AI Platform</title>
-    <link rel="stylesheet" href="css/fanda.css">
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/animation.css">
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+            font-family: 'Segoe UI', -apple-system, sans-serif;
+            background: #060610;
             min-height: 100vh;
             overflow: hidden;
         }
-        
-        .loader-container {
+
+        .splash {
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a0f 100%);
+            background: radial-gradient(ellipse at 30% 20%, rgba(0,212,255,0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, rgba(0,255,136,0.05) 0%, transparent 50%),
+                        radial-gradient(ellipse at 50% 50%, rgba(10,10,30,0.8) 0%, transparent 100%),
+                        #060610;
+            position: relative;
         }
-        
-        .loader-logo {
-            width: 120px;
-            height: 120px;
-            margin-bottom: 40px;
-            animation: pulse 2s ease-in-out infinite;
+
+        /* Animated background particles */
+        .splash::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle, rgba(0,212,255,0.15) 1px, transparent 1px),
+                radial-gradient(circle, rgba(0,255,136,0.1) 1px, transparent 1px);
+            background-size: 60px 60px, 90px 90px;
+            background-position: 0 0, 30px 30px;
+            animation: bgMove 20s linear infinite;
+            opacity: 0.3;
         }
-        
-        .loader-logo svg {
-            width: 100%;
-            height: 100%;
-            filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.5));
+
+        @keyframes bgMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(60px, 60px); }
         }
-        
-        .loader-spinner {
-            width: 60px;
-            height: 60px;
-            border: 3px solid rgba(0, 212, 255, 0.1);
-            border-top: 3px solid #00d4ff;
+
+        .logo-wrap {
+            width: 110px;
+            height: 110px;
+            margin-bottom: 36px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-ring {
+            width: 110px;
+            height: 110px;
             border-radius: 50%;
-            animation: spin 1s linear infinite;
+            background: linear-gradient(135deg, rgba(0,212,255,0.12), rgba(0,255,136,0.06));
+            border: 1px solid rgba(0,212,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: logoPulse 3s ease-in-out infinite;
+            box-shadow: 0 0 40px rgba(0,212,255,0.15), inset 0 0 40px rgba(0,212,255,0.03);
         }
-        
-        .loader-text {
-            margin-top: 30px;
-            color: #00d4ff;
-            font-size: 18px;
+
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 40px rgba(0,212,255,0.15); }
+            50% { transform: scale(1.04); box-shadow: 0 0 60px rgba(0,212,255,0.25); }
+        }
+
+        .logo-ring svg {
+            width: 54px;
+            height: 54px;
+            filter: drop-shadow(0 0 12px rgba(0,212,255,0.4));
+        }
+
+        .brand-name {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #ffffff 0%, #00d4ff 50%, #00ff88 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .brand-tagline {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.875rem;
             letter-spacing: 3px;
             text-transform: uppercase;
+            z-index: 1;
+            position: relative;
+            margin-bottom: 48px;
         }
-        
-        .loader-progress {
-            width: 200px;
-            height: 4px;
-            background: rgba(0, 212, 255, 0.1);
+
+        .progress-wrap {
+            width: 220px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 3px;
+            background: rgba(255,255,255,0.08);
             border-radius: 2px;
-            margin-top: 20px;
             overflow: hidden;
+            margin-bottom: 14px;
         }
-        
-        .loader-progress-bar {
+
+        .progress-bar-fill {
             height: 100%;
             background: linear-gradient(90deg, #00d4ff, #00ff88);
             border-radius: 2px;
-            animation: progress 2s ease-in-out;
+            width: 0%;
+            animation: loadProgress 2.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
         }
-        
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.05); opacity: 0.8; }
-        }
-        
-        @keyframes progress {
+
+        @keyframes loadProgress {
             0% { width: 0%; }
+            60% { width: 80%; }
             100% { width: 100%; }
         }
-        
-        .loader-version {
+
+        .progress-text {
+            text-align: center;
+            color: rgba(255,255,255,0.3);
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: textFade 0.5s ease 0.3s both;
+        }
+
+        @keyframes textFade {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .version-tag {
             position: fixed;
-            bottom: 20px;
-            color: rgba(255, 255, 255, 0.3);
-            font-size: 12px;
+            bottom: 24px;
+            color: rgba(255,255,255,0.2);
+            font-size: 0.72rem;
             letter-spacing: 1px;
+            z-index: 1;
+        }
+
+        /* Fade out before redirect */
+        body.fade-out {
+            animation: bodyFade 0.5s ease forwards;
+        }
+
+        @keyframes bodyFade {
+            to { opacity: 0; }
         }
     </style>
 </head>
 <body>
-    <div class="loader-container">
-        <div class="loader-logo">
-            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" style="stop-color:#00d4ff"/>
-                        <stop offset="100%" style="stop-color:#00ff88"/>
-                    </linearGradient>
-                </defs>
-                <circle cx="50" cy="50" r="45" stroke="url(#logoGrad)" stroke-width="2" fill="none"/>
-                <path d="M30 50 L45 65 L70 35" stroke="url(#logoGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                <circle cx="50" cy="50" r="8" fill="url(#logoGrad)"/>
-            </svg>
+    <div class="splash">
+        <div class="logo-wrap">
+            <div class="logo-ring">
+                <svg viewBox="0 0 100 100" fill="none">
+                    <defs>
+                        <linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00d4ff"/>
+                            <stop offset="100%" style="stop-color:#00ff88"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="44" stroke="url(#lg)" stroke-width="2.5" fill="none" opacity="0.5"/>
+                    <path d="M28 50 L44 66 L72 34" stroke="url(#lg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <circle cx="50" cy="50" r="7" fill="url(#lg)"/>
+                </svg>
+            </div>
         </div>
-        <div class="loader-spinner"></div>
-        <div class="loader-text">Loading AI Platform</div>
-        <div class="loader-progress">
-            <div class="loader-progress-bar"></div>
+
+        <div class="brand-name">Amkyaw.Dev</div>
+        <div class="brand-tagline">AI Platform</div>
+
+        <div class="progress-wrap">
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-text" id="status-text">Initializing...</div>
         </div>
-        <div class="loader-version">v1.0.0 - Amkyaw.Dev</div>
     </div>
 
-    <script src="js/loader.js"></script>
+    <div class="version-tag">v2.0.0</div>
+
+    <script>
+        const messages = ['Initializing...', 'Loading AI Engine...', 'Connecting...', 'Ready!'];
+        let msgIdx = 0;
+        const textEl = document.getElementById('status-text');
+
+        const msgInterval = setInterval(() => {
+            msgIdx = (msgIdx + 1) % messages.length;
+            textEl.textContent = messages[msgIdx];
+        }, 550);
+
+        // Check if already visited
+        const isReturning = localStorage.getItem('amkyaw_visited');
+        const delay = isReturning ? 1500 : 2400;
+
+        localStorage.setItem('amkyaw_visited', 'true');
+
+        setTimeout(() => {
+            clearInterval(msgInterval);
+            textEl.textContent = 'Ready!';
+
+            setTimeout(() => {
+                document.body.classList.add('fade-out');
+                setTimeout(() => {
+                    // Check for saved redirect
+                    const redirect = sessionStorage.getItem('amkyaw_redirect');
+                    if (redirect) {
+                        sessionStorage.removeItem('amkyaw_redirect');
+                        window.location.href = redirect;
+                    } else {
+                        window.location.href = 'pages/login.html';
+                    }
+                }, 500);
+            }, 300);
+        }, delay);
+    </script>
 </body>
 </html>
